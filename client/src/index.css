@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@theme {
+  --color-lightrose: #F3A49C;
+  --color-rose: #D17971;
+}
+html, body, #root {
+  height: 100%;
+  background-color: #ffffff;
+}
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+#root {
+  min-height: 100vh;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Loader styles */
+.loader {
+  width: 72px;
+  height: 44px;
+  position: relative;
+}
+
+.loader-text {
+  position: absolute;
+  top: 0;
+  padding: 0;
+  margin: 0;
+  color: #d17971;
+  animation: text_713 3.5s ease both infinite;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+
+.load {
+  background-color: #f3a49c;
+  border-radius: 50px;
+  display: block;
+  height: 14px;
+  width: 14px;
+  bottom: 0;
+  position: absolute;
+  transform: translateX(58px);
+  animation: loading_713 3.5s ease both infinite;
+  box-shadow: 0 0 10px rgba(243, 164, 156, 0.28);
+}
+
+.load::before {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 100%;
+  background-color: #d17971;
+  border-radius: inherit;
+  animation: loading2_713 3.5s ease both infinite;
+}
+
+/* keyframes */
+@keyframes text_713 {
+  0% { letter-spacing: 0.6px; transform: translateX(0px); }
+  40% { letter-spacing: 1px; transform: translateX(24px); }
+  80% { letter-spacing: 0.6px; transform: translateX(29px); }
+  90% { letter-spacing: 1px; transform: translateX(0px); }
+  100% { letter-spacing: 0.6px; transform: translateX(0px); }
+}
+
+@keyframes loading_713 {
+  0% { width: 14px; transform: translateX(0px); }
+  40% { width: 100%; transform: translateX(0px); }
+  80% { width: 14px; transform: translateX(58px); }
+  90% { width: 100%; transform: translateX(0px); }
+  100% { width: 14px; transform: translateX(0px); }
+}
+
+@keyframes loading2_713 {
+  0% { transform: translateX(0px); width: 14px; }
+  40% { transform: translateX(0%); width: 80%; }
+  80% { width: 100%; transform: translateX(0px); }
+  90% { width: 80%; transform: translateX(12px); }
+  100% { transform: translateX(0px); width: 14px; }
+}
